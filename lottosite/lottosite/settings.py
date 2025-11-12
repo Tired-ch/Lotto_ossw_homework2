@@ -80,7 +80,7 @@ DATABASES = {
         'NAME': os.environ.get('DB_NAME', 'lotto_db'),
         'USER': os.environ.get('DB_USER', 'lotto_user'),
         'PASSWORD': os.environ.get('DB_PASSWORD', 'lotto_password'),
-        'HOST': os.environ.get('DB_HOST', 'db')
+        'HOST': os.environ.get('DB_HOST', 'db'),
         'PORT': os.environ.get('DB_PORT', '5432'),
     }
 }
