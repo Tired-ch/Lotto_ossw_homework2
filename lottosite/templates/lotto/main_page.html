@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    {% if user.is_authenticated and active_round %}
+        <h2>{{ active_round.round_number }}회차 로또 구매</h2>
+
+        <h3>수동 구매</h3>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="number" name="num1" min="1" max="45" required>
+            <input type="number" name="num2" min="1" max="45" required>
+            <input type="number" name="num3" min="1" max="45" required>
+            <input type="number" name="num4" min="1" max="45" required>
+            <input type="number" name="num5" min="1" max="45" required>
+            <input type="number" name="num6" min="1" max="45" required>
+            <button type="submit" name="purchase_type" value="manual">수동 구매</button>
+        </form>
+
+        <br>
+
+        <h3>자동 구매</h3>
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" name="purchase_type" value="auto">자동 구매</button>
+        </form>
+
+    {% elif user.is_authenticated %}
+        <p>현재 구매 가능한 회차가 없음(관리자 페이지에서 회차 등록 필요)</p>
+    {% else %}
+        <p>로그인 후 이용 가능</p>
+    {% endif %}
+
+{% endblock %}

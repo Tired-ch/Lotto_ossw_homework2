@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}로또 사이트{% endblock %}</title>
+</head>
+<body>
+    <h1><a href="{% url 'main' %}">로또 사이트</a></h1>
+    <hr>
+    
+    {% if user.is_authenticated %}
+        <p>
+            안녕하세요, {{ user.username }}님
+            <a href="{% url 'my_page' %}">[마이페이지]</a>
+            <form action="{% url 'logout' %}" method="POST" style="display: inline;">
+                {%csrf_token %}
+                <button type="submit" style="
+                    background: none;
+                    border: none;
+                    padding: 0;
+                    color: #007bff;
+                    text-decoration: underline;
+                    cursor: pointer;
+                    font-size: inherit;
+                ">
+                    [로그아웃]
+                </button>
+            </form>
+        </p>
+    {% else %}
+        <p>
+            <a href="{% url 'login' %}">[로그인]</a>
+            <a href="{% url 'signup' %}">[회원가입]</a>
+        </p>
+    {% endif %}
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message}}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <hr>
+
+    {% block content %}
+        {% endblock %}
+</body>
+</html>

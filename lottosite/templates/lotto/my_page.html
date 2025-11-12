@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}마이페이지 - 로또 사이트{% endblock %}
+
+{% block content %}
+    <h2>구매 내역</h2>
+
+    {% if not user_tickets %}
+        <p>아직 구매한 로또가 없음.</p>
+    {% else %}
+        <table border="1" style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th>구매일</th>
+                    <th>회차</th>
+                    <th>선택 번호</th>
+                    <th>자동/수동</th>
+                    <th>추첨 결과</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ticket in user_tickets %}
+                <tr>
+                    <td>{{ ticket.purchase_date|date:"Y-m-d H:i" }}</td>
+                    <td>{{ ticket.lotto_round.round_number }}회</td>
+                    <td>{{ ticket.selected_numbers }}</td>
+                    <td>{% if ticket.is_auto %}자동{% else %}수동{% endif %}</td>
+                    <td>
+                        {% if ticket.winning %}
+                            <strong style="color: blue;">
+                                {{ ticket.winning.rank }}등 당첨! ({{ ticket.winning.prize_money|floatformat:0 }}원)
+                            </strong>
+                        {% elif ticket.lotto_round.is_drawing_complete %}
+                            <span style="color: red;">낙첨</span>
+                        {% else %}
+                            <span style="color: gray;">추첨 대기중</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}
