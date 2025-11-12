@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-8yjz%fnvkbi&(gy-621ynt2iwe)=+_g1zc)$erza_rtxzj)sqk
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
 
 
 # Application definition
@@ -76,8 +76,12 @@ WSGI_APPLICATION = 'lottosite.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.environ.get('DB_NAME', 'lotto_db'),
+        'USER': os.environ.get('DB_USER', 'lotto_user'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', 'lotto_password'),
+        'HOST': os.environ.get('DB_HOST', 'db')
+        'PORT': os.environ.get('DB_PORT', '5432'),
     }
 }
 
