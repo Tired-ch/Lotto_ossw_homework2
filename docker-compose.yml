@@ -23,7 +23,7 @@ services:
       - POSTGRES_DB=lotto_db
       - POSTGRES_USER=lotto_user
       - POSTGRES_PASSWORD=lotto_password
-    port:
+    ports:
       - "5432:5432"
 
 volumes:
